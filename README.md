@@ -42,6 +42,16 @@
 主题自带多套配色，在 `assets/css/` 与 `localcdn/` 中均可找到。修改 `header.php` 里引用的 CSS 文件名即可切换：
 `black.min.css` 深色 / `white.min.css` 浅色 / `green.min.css` 绿 / `gray.min.css` 灰。
 
+## 图片上传接口（可选）
+
+`upload-api.php` 是一个独立的小接口，让别的站点（例如 Cloudflare 上的新站）把图片直接存到本站服务器，不经过第三方图床。
+
+- 接口地址：`https://你的域名/upload-api.php`
+- 鉴权：请求头 `X-Upload-Token`，值等于文件里 `$TOKEN` 的字符串（**本仓库里是 `%%TOKEN%%` 占位，部署时换成自己的随机串**）
+- 字段：`file`（multipart），只收 jpg / png / webp / gif，上限 8MB
+- 落盘：`uploads/年月/随机名.ext`，返回 `{ok:true,url:"https://你的域名/uploads/..."}`
+- 要求：服务器 PHP 8.x；`uploads/` 目录归属 web 用户（宝塔下一般 `www:www`）
+
 ## 许可
 
 - Typecho 程序：Apache-2.0

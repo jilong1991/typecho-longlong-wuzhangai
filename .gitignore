@@ -33,5 +33,6 @@ usr/plugins/
 usr/themes/*
 !usr/themes/default
 !usr/themes/classic-22
+!usr/themes/Simplecho-master
 node_modules/
 /tools/tmp/
